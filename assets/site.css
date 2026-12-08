@@ -46,6 +46,8 @@ time { white-space: nowrap; }
 .header-nav { display: flex; align-items: center; gap: 32px; }
 .header-nav a { min-height: 44px; display: inline-flex; align-items: center; color: var(--muted); text-decoration: none; font-size: .875rem; font-weight: 600; }
 .header-nav a:hover, .header-nav a[aria-current="page"] { color: var(--text); }
+.header-nav .nav-video { justify-content: center; min-width: 44px; gap: 5px; }
+.nav-video .icon { width: 16px; height: 16px; }
 .install-trigger { justify-self: end; }
 
 .updates-bar {
@@ -200,6 +202,16 @@ time { white-space: nowrap; }
 .hero-media figcaption { z-index: 1; position: absolute; right: 12px; bottom: 9px; color: #e2ede6; background: #0d1714d9; border-radius: 5px; padding: 3px 6px; font-size: .7rem; }
 
 .content-section { margin-block: 39px 62px; }
+.video-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 200px;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius);
+  background: #0a120f;
+}
 .code-page-intro {
   padding-block: 34px 22px;
   border-bottom: 1px solid var(--line);
@@ -362,6 +374,10 @@ dialog p { color: var(--muted); line-height: 1.55; }
   .topbar .brand { gap: 7px; font-size: .9rem; }
   .topbar .brand img { width: 30px; height: 30px; }
   .header-nav { display: none; }
+  .topbar-home { grid-template-columns: minmax(0,1fr) auto auto; }
+  .topbar-home .brand span { overflow-wrap: anywhere; }
+  .topbar-home .header-nav { display: flex; }
+  .topbar-home .header-nav a:not(.nav-video) { display: none; }
   .install-trigger { padding-inline: 9px; }
   .updates-label { padding-inline: 8px; }
   .updates-label span { display: none; }
