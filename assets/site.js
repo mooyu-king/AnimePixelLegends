@@ -111,6 +111,12 @@ for (const link of document.querySelectorAll('[data-open-game]')) {
   link.addEventListener('click', () => track('Open Roblox'));
 }
 
+for (const spoiler of document.querySelectorAll('[data-area-clue]')) {
+  spoiler.addEventListener('toggle', () => {
+    if (spoiler.open) track('Area 51 Clue Open', { clue: spoiler.dataset.areaClue });
+  });
+}
+
 const installTrigger = document.querySelector('[data-install]');
 const dialog = document.querySelector('#install-dialog');
 const installHelp = document.querySelector('#install-help');
