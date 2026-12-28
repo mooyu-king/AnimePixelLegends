@@ -77,8 +77,16 @@ for (const button of document.querySelectorAll('[data-copy]')) {
     track('Code Copy', { result: copied ? 'copied' : 'manual' });
     if (attempt !== latestAttempt) return;
 
+    clearTimeout(reset);
+    const label = button.querySelector('span');
+    function restoreCopy() {
+      label.textContent = 'Copy';
+      button.classList.remove('is-copied');
+      button.setAttribute('aria-label', `Copy ${code}`);
+    }
     copyError.hidden = copied;
     if (!copied) {
+      restoreCopy();
       const row = button.closest('.code-row');
       const selection = window.getSelection();
       if (selection) {
@@ -93,18 +101,40 @@ for (const button of document.querySelectorAll('[data-copy]')) {
       return;
     }
 
-    clearTimeout(reset);
-    const label = button.querySelector('span');
     label.textContent = 'Copied';
     button.classList.add('is-copied');
     button.setAttribute('aria-label', `Copied ${code}`);
     announcement.textContent = `${code} copied. Paste it in Roblox to redeem.`;
-    reset = setTimeout(() => {
-      label.textContent = 'Copy';
-      button.classList.remove('is-copied');
-      button.setAttribute('aria-label', `Copy ${code}`);
-    }, 2300);
+    reset = setTimeout(restoreCopy, 2300);
   });
+}
+
+const cashPanel = document.querySelector('[data-thrift-cash]');
+if (cashPanel) {
+  const fields = [...cashPanel.querySelectorAll('input')];
+  const result = cashPanel.querySelector('output');
+  const format = new Intl.NumberFormat('en-US');
+  const reward = Number(cashPanel.dataset.thriftCash);
+  function updateCash() {
+    const values = fields.map((field) => {
+      const text = field.value.trim();
+      const valid = !text || /^(?:\d{1,9}|\d{1,3}(?:,\d{3}){1,2})$/.test(text);
+      field.setAttribute('aria-invalid', String(!valid));
+      return valid ? Number(text.replaceAll(',', '')) : NaN;
+    });
+    const [before, price] = values;
+    const balance = before + reward - price;
+    result.textContent = values.some(Number.isNaN) ? 'Use whole numbers from 0 to 999,999,999.'
+      : balance < 0 ? `Short by ${format.format(-balance)} Cash` : `${format.format(balance)} Cash left`;
+  }
+  cashPanel.addEventListener('input', updateCash);
+  cashPanel.querySelector('button').addEventListener('click', () => {
+    for (const field of fields) field.value = '';
+    updateCash();
+    fields[0].focus();
+  });
+  updateCash();
+  cashPanel.hidden = false;
 }
 
 for (const link of document.querySelectorAll('[data-open-game]')) {
