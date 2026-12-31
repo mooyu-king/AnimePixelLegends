@@ -178,6 +178,53 @@ time { white-space: nowrap; }
 }
 .text-action:hover span { text-decoration: underline; }
 
+.velo-shortcut {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 15px;
+  margin-top: 18px;
+  padding: 13px 18px;
+  border: 1px solid #aa793d;
+  border-radius: 18px;
+  background: linear-gradient(105deg, #49341d, #29261c 58%, #45311c);
+  color: #fff7df;
+  text-decoration: none;
+  transition: border-color .16s, color .16s;
+}
+.velo-shortcut + .hero { margin-top: 18px; }
+.velo-shortcut-icon, .velo-shortcut-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #251a0b;
+  background: #ffce78;
+}
+.velo-shortcut-icon { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(#ffe6a7, #f6ac45); }
+.velo-shortcut-icon .icon { width: 32px; height: 32px; }
+.velo-shortcut-copy { display: grid; gap: 3px; line-height: 1.2; overflow-wrap: anywhere; }
+.velo-shortcut-copy strong { font-size: 1.45rem; letter-spacing: -.035em; }
+.velo-shortcut-copy > span { color: #f2d7ab; font-size: .875rem; }
+.velo-shortcut-action { gap: 9px; padding: 10px 19px; min-height: 46px; border-radius: 11px; font-size: .975rem; font-weight: 750; transition: background-color .16s; }
+.velo-shortcut:is(:hover, :focus-visible) { border-color: #ffce78; color: white; }
+.velo-shortcut:is(:hover, :focus-visible) .velo-shortcut-action { background: #ffe3a8; }
+.velo-shortcut:active .velo-shortcut-action { background: #f4ae4c; }
+@media (max-width: 650px) {
+  .velo-shortcut { gap: 10px; padding: 10px; border-radius: 14px; }
+  .velo-shortcut, .velo-shortcut + .hero { margin-top: 12px; }
+  .velo-shortcut-icon { width: 42px; height: 42px; }
+  .velo-shortcut-icon .icon { width: 27px; height: 27px; }
+  .velo-shortcut-copy strong { font-size: 1.2rem; }
+  .velo-shortcut-copy > span { font-size: .78rem; }
+  .velo-shortcut-action { gap: 5px; min-height: 44px; padding-inline: 11px; font-size: .875rem; }
+  .velo-shortcut-action .icon { width: 17px; height: 17px; }
+}
+@media (max-width: 360px) {
+  .velo-shortcut { gap: 7px; padding-inline: 8px; }
+  .velo-shortcut-icon { width: 36px; height: 36px; }
+  .velo-shortcut-action { padding-inline: 8px; font-size: .8125rem; }
+}
+
 .hero {
   isolation: isolate;
   position: relative;
@@ -840,6 +887,7 @@ dialog p { color: var(--muted); line-height: 1.55; }
   .velo-other .code-row > code { align-self: center; }
 }
 @media (max-width: 720px) {
+  .velo-codes { scroll-margin-top: 54px; }
   .velo-meta { margin-block: 2px; }
   .velo-meta :is(.review-date,.text-action) { font-size: .78rem; gap: 5px; }
   .velo-start { grid-template-columns: minmax(0,1fr); grid-template-areas: "intro" "list" "ride"; gap: 20px; }
