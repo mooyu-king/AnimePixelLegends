@@ -1,7 +1,7 @@
 'use strict';
 const cachePrefix = 'animepixellegends-static-';
-const cacheName = cachePrefix + "1cfda016b763";
-const precache = ["/offline/","/assets/site.css?v=aa09dd6d7a98","/assets/site.js?v=aa09dd6d7a98","/assets/animepixellegends-guide-logo.webp"];
+const cacheName = cachePrefix + "7fdc5523f7f0";
+const precache = ["/offline/","/assets/site.css?v=f5aa264df42f","/assets/site.js?v=f5aa264df42f","/assets/animepixellegends-guide-logo.webp"];
 const paths = new Set(precache);
 
 self.addEventListener('install', (event) => {

@@ -707,6 +707,183 @@ dialog p { color: var(--muted); line-height: 1.55; }
   .thrift-prize { font-size: .8rem; }
   .thrift-ticket { padding: 6px; gap: 5px; margin-top: 5px; }
 }
+
+/* Velo guide */
+.velo { --gold: #ffda92; }
+.velo :is(p, small, dd) { overflow-wrap: anywhere; text-align: justify; text-align-last: start; }
+.velo p { line-height: 1.6; color: #c6d6cd; }
+.velo :is(h2, h3, summary span) { text-wrap: pretty; overflow-wrap: anywhere; }
+.velo-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0 10px; margin-block: 8px; }
+.velo-start {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  grid-template-areas: "intro list" "ride list";
+  grid-template-rows: auto 1fr;
+  gap: 22px clamp(24px, 4vw, 52px);
+}
+.velo-intro { grid-area: intro; padding-top: 8px; }
+.velo-intro h1 { font-size: clamp(2.8rem, 5.4vw, 4.4rem); line-height: 1; letter-spacing: -.06em; margin-bottom: 12px; }
+.velo h1 span, .velo .step-copy span { color: var(--mint); }
+.velo-intro strong { color: var(--text); }
+.velo-intro p { font-size: 1.0625rem; }
+.velo-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-top: 18px; max-width: 450px; }
+.velo-actions :is(.button, .text-action) { min-height: 48px; padding-inline: 6px; text-align: center; justify-content: center; gap: 7px; width: 100%; }
+.velo-ride { grid-area: ride; align-self: start; overflow: hidden; border-radius: var(--radius); }
+.velo-ride img { width: 100%; }
+.velo-codes { grid-area: list; align-self: center; min-width: 0; }
+.velo h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); margin-bottom: 12px; }
+.velo-list-head { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 0 6px; }
+.velo-list-head a { min-height: 44px; display: inline-flex; align-items: center; gap: 4px; color: var(--gold); font-size: .84rem; font-weight: 600; text-decoration: none; }
+.velo-list-head a:hover { text-decoration: underline; }
+.velo-list-head .icon { width: 16px; height: 16px; }
+.velo-codes h2 { font-size: clamp(1.2rem, 2.25vw, 1.65rem); margin-block: 6px; }
+.velo-codes > p, .velo .velo-hint { color: var(--muted); font-size: .875rem; line-height: 1.45; }
+.velo-tracker, .velo-codes .empty-state { margin-top: 14px; }
+.velo-tracker:has(.velo-total:not([hidden])) .code-list { border-radius: var(--radius) var(--radius) 0 0; }
+.velo-tracker .code-row {
+  grid-template-columns: minmax(0, 1fr) 100px 104px;
+  grid-template-areas: "reward claim copy" "proof claim copy";
+  gap: 0 10px;
+  padding: 13px 16px 2px;
+}
+.velo-reward { grid-area: reward; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.velo-reward code { font-size: 1.03rem; }
+.velo-reward span { display: inline-flex; align-items: center; gap: 4px; color: var(--gold); font-weight: 650; font-size: .9rem; }
+.velo-reward .icon { width: 17px; height: 17px; }
+.velo-proof { display: inline-flex; flex-wrap: wrap; gap: 0 4px; width: fit-content; align-items: center; min-height: 44px; font-size: .8125rem; color: #b6cfc0; }
+.velo-tracker .velo-proof { grid-area: proof; text-decoration: none; }
+.velo-tracker .velo-proof:hover { color: var(--mint); text-decoration: underline; }
+.velo-claim {
+  grid-area: claim;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: .85rem;
+  font-weight: 600;
+  color: #d4e4d9;
+  min-height: 44px;
+  cursor: pointer;
+}
+.velo-claim input { margin: 0; width: 19px; height: 19px; accent-color: var(--mint); cursor: pointer; }
+.velo-claim:has(:checked) { color: var(--mint); }
+.velo-tracker .copy-button { grid-area: copy; background: var(--mint); color: var(--ink); border-color: var(--mint); }
+.velo-tracker .copy-button:hover { background: var(--mint-bright); }
+.velo-tracker .copy-button.is-copied { background: var(--gold); border-color: var(--gold); }
+.velo-tracker .copy-button, .velo-claim { margin-bottom: 11px; }
+.velo .code-row .message { margin: 0 0 10px; color: var(--gold); }
+.velo-total {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px;
+  align-items: center;
+  gap: 5px 10px;
+  background: #1a3026;
+  border: 1px solid #395948;
+  border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 12px 16px;
+}
+.velo-total > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: .875rem; font-weight: 600; }
+.velo-total output { color: var(--mint); font-size: 1.25rem; font-weight: 750; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.velo-total .button { padding-inline: 7px; border-color: #52735f; }
+.velo-total small { grid-column: 1/-1; color: #c2d6c8; font-size: .8rem; }
+.velo .velo-hint { margin-top: 12px; }
+.velo-hint strong { color: var(--gold); }
+.velo-jumps { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; margin-top: 22px; padding-block: 10px; border-block: 1px solid var(--line); }
+.velo-jumps a { justify-content: center; width: 100%; border-radius: 10px; }
+.velo-jumps a:hover { background: var(--surface); }
+.velo .content-section { margin-block: clamp(30px, 4vw, 46px); }
+.velo .content-section > h3 { margin-top: 24px; }
+.velo .content-section > p { max-width: 82ch; margin-block: 10px 16px; }
+.velo .content-section > .text-action { margin-top: 6px; }
+.velo-other .code-row { grid-template-columns: minmax(160px, .35fr) minmax(0, 1fr) 104px; padding-block: 18px 8px; }
+.velo-other .code-row p { line-height: 1.5; color: #ebd8b1; }
+.velo-other .code-row > :is(code, .copy-button) { align-self: start; }
+.velo-other .code-row code { color: var(--gold); background: #362d1e; border-color: #645032; }
+.velo-expired { padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0,1fr)); list-style: none; }
+.velo-expired li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px; background: var(--surface); border-radius: 10px; padding: 13px 14px; }
+.velo-expired time, .velo .velo-archive { font-size: .8125rem; color: var(--muted); }
+.velo-expired code, .velo-reports code { font-size: .95rem; overflow-wrap: anywhere; }
+.velo .step-grid { margin-top: 20px; }
+.velo .step-copy { padding: 18px; }
+.velo .step-copy span { margin-right: 5px; }
+.velo .step-copy p, .velo .guide-block p { font-size: .965rem; }
+.velo .guide-columns { margin-block: 18px; gap: 20px; }
+.velo .guide-block { border-color: #638f76; padding-block: 8px; }
+.velo-reports { margin-block: 14px; }
+.velo-reports > div { display: grid; align-items: center; grid-template-columns: minmax(165px,1fr) minmax(0,2fr); gap: 0 18px; border-bottom: 1px solid var(--line); padding: 6px 12px; }
+.velo-reports > :target { background: #203a2c; border-radius: 10px; box-shadow: inset 3px 0 var(--mint); }
+.velo-reports dt { line-height: 1.6; }
+.velo-reports dd { margin: 0; text-align: start; font-size: .92rem; }
+.velo-reports a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; }
+.velo .faq { margin-top: 18px; }
+.velo summary { transition: background-color .15s; }
+.velo summary:active { background: #294335; }
+.velo .text-action:active { color: white; }
+@media (max-width: 1080px) {
+  .velo-tracker .code-row { padding-inline: 11px; grid-template-columns: minmax(0,1fr) 94px 92px; gap: 0 7px; }
+  .velo-total { padding-inline: 11px; grid-template-columns: minmax(0,1fr) 92px; }
+  .velo-expired { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 910px) {
+  .velo-start { grid-template-columns: minmax(0,1fr) minmax(0,.9fr); grid-template-areas: "intro ride" "list list"; align-items: center; }
+  .velo-ride { align-self: center; }
+  .velo-intro { padding-top: 0; }
+  .velo-intro p { font-size: .96rem; }
+  .velo-actions .outbound { display: none; }
+  .velo .step-grid { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .velo .step-card { grid-template-columns: 36% minmax(0,1fr); align-items: center; }
+  .velo .step-copy { padding: 15px; }
+  .velo-other .code-row { grid-template-columns: minmax(0, 1fr) 92px; gap: 10px; padding: 12px 12px 2px; }
+  .velo-other .code-rewards { grid-column: 1/-1; grid-row: 2; font-size: .93rem; }
+  .velo-other .code-row > .copy-button { grid-column: 2; grid-row: 1; }
+  .velo-other .code-row > code { align-self: center; }
+}
+@media (max-width: 720px) {
+  .velo-meta { margin-block: 2px; }
+  .velo-meta :is(.review-date,.text-action) { font-size: .78rem; gap: 5px; }
+  .velo-start { grid-template-columns: minmax(0,1fr); grid-template-areas: "intro" "list" "ride"; gap: 20px; }
+  .velo-intro h1 { font-size: clamp(2.35rem, 9vw, 3rem); margin-bottom: 8px; }
+  .velo-intro p { line-height: 1.5; }
+  .velo-actions { gap: 8px; margin-top: 12px; }
+  .velo-actions :is(.button,.text-action) { gap: 5px; font-size: .8325rem; }
+  .velo-jumps { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 10px; border-top: none; }
+  .velo-jumps a { background: var(--surface); font-size: .825rem; gap: 5px; }
+  .velo-tracker { margin-top: 10px; }
+  .velo-reports > div { grid-template-columns: minmax(0,1fr); padding: 10px 8px 0; }
+  .velo-reports dd { font-size: .86rem; }
+  .velo .guide-columns, .velo .step-card { grid-template-columns: minmax(0,1fr); }
+  .velo .guide-block { padding: 4px 0 4px 14px; }
+}
+@media (max-width: 500px) {
+  .velo-tracker .code-row { grid-template-areas: "reward copy" "proof claim"; grid-template-columns: minmax(0,1fr) 94px; gap: 0 6px; padding: 10px 10px 1px; }
+  .velo .copy-button, .velo-claim { margin: 0; font-size: .81rem; gap: 5px; }
+  .velo-claim input { width: 18px; height: 18px; }
+  .velo-reward { column-gap: 7px; }
+  .velo-reward span { font-size: .825rem; }
+  .velo-reward code { font-size: .92rem; padding: 4px 6px; }
+  .velo-total { grid-template-columns: minmax(0,1fr) 94px; padding: 10px; }
+  .velo-expired li { padding: 10px; }
+}
+@media (max-width: 385px) {
+  .velo-meta { gap: 0 5px; }
+  .velo-meta :is(.review-date,.text-action) { font-size: .74rem; }
+  .velo-meta .review-date .icon, .velo-actions .secondary .icon { display: none; }
+  .velo-jumps a, .velo-actions :is(.button,.text-action) { font-size: .79rem; }
+  .velo-proof { font-size: .765rem; }
+}
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 480px) {
+  .velo-meta { margin: 0; }
+  .velo-start { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); grid-template-areas: "intro list" "ride list"; gap: 15px; align-items: start; }
+  .velo-intro h1 { font-size: 1.9rem; margin-bottom: 7px; }
+  .velo-intro p, .velo-codes > p { font-size: .85rem; line-height: 1.4; }
+  .velo-actions { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  .velo-actions :is(.button,.text-action) { min-height: 44px; }
+  .velo-ride { align-self: start; }
+  .velo-tracker .code-row { grid-template-areas: "reward copy" "proof claim"; grid-template-columns: minmax(0,1fr) 92px; padding: 9px 9px 0; }
+  .velo-tracker .copy-button, .velo-claim { margin: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; }
 }

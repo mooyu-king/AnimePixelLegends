@@ -109,6 +109,52 @@ for (const button of document.querySelectorAll('[data-copy]')) {
   });
 }
 
+const veloPanel = document.querySelector('[data-velo-claims]');
+if (veloPanel) {
+  const key = `claimed:${veloPanel.dataset.veloClaims}`;
+  const boxes = [...veloPanel.querySelectorAll('input[data-coins]')];
+  const result = veloPanel.querySelector('output');
+  const note = veloPanel.querySelector('[data-storage-note]');
+  // A changed payout or a new listing for the same spelling needs a fresh claim.
+  const version = box => `${box.dataset.listed}/${box.dataset.coins}`;
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(key)) ?? {};
+  } catch {
+    // Storage can be blocked or contain an unreadable value. Start with no claims.
+  }
+  function updateClaims() {
+    const selected = boxes.filter(box => box.checked);
+    if (result) {
+      const sum = selected.reduce((total, box) => total + Number(box.dataset.coins), 0);
+      result.textContent = `${sum.toLocaleString('en-US')} Coins`;
+    }
+    try {
+      if (selected.length) {
+        localStorage.setItem(key, JSON.stringify(Object.fromEntries(selected.map(box => [box.value, version(box)]))));
+      } else {
+        localStorage.removeItem(key);
+      }
+      if (note) note.textContent = 'Checkmarks stay in this browser.';
+    } catch {
+      if (note) note.textContent = 'Storage unavailable. Changes last until you leave.';
+    }
+  }
+  for (const box of boxes) {
+    box.checked = saved[box.value] === version(box);
+    box.closest('label').hidden = false;
+    box.addEventListener('change', updateClaims);
+  }
+  if (result) {
+    veloPanel.querySelector('[data-clear-claims]').addEventListener('click', () => {
+      for (const box of boxes) box.checked = false;
+      updateClaims();
+    });
+    veloPanel.querySelector('.velo-total').hidden = false;
+  }
+  updateClaims();
+}
+
 const cashPanel = document.querySelector('[data-thrift-cash]');
 if (cashPanel) {
   const fields = [...cashPanel.querySelectorAll('input')];
@@ -219,7 +265,7 @@ if (dialog && typeof dialog.showModal === 'function') {
     updateInstallHelp();
   });
   siteCopy.addEventListener('click', async () => {
-    if (await copyText(siteUrl)) {
+    if (await copyText(installFallback.querySelector('input').value)) {
       installFallback.hidden = true;
       dialogFeedback.textContent = 'Site link copied.';
       track('PWA Link Copied');
