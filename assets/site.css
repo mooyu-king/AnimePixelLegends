@@ -607,6 +607,26 @@ dialog p { color: var(--muted); line-height: 1.55; }
   .footer-grid { grid-template-columns: 1fr; }
 }
 
+.season-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:18px; }
+.season-links a { display:flex; align-items:center; justify-content:center; gap:8px; min-height:48px; text-decoration:none; font-weight:650; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:7px; text-align:center; }
+.season-links a:hover { background:var(--surface-raised); }
+@media(max-width:620px){.season-links a{font-size:.85rem; gap:4px}.season-links .icon:last-child{display:none}}
+@media(max-height:490px) and (min-width:660px) and (max-width:1100px) {
+  .topbar { min-height:52px; }
+  .updates-bar { margin-bottom:5px; }
+  .velo-shortcut, .velo-shortcut + .hero { margin-top:7px; }
+  .velo-shortcut { padding:4px 12px; }
+  .velo-shortcut-icon { width:40px; height:40px; }
+  .velo-shortcut-copy strong { font-size:1.12rem; }
+  .velo-shortcut-action { min-height:44px; padding-block:4px; }
+  .hero { min-height:188px; }
+  .hero-copy { padding:10px 18px; width:67%; }
+  .hero-copy h1 { margin:5px 0; font-size:clamp(1.9rem,4vw,2.5rem); }
+  .hero-copy .hero-break { display:none; }
+  .hero-copy > p:not(.hero-context) { font-size:.9rem; line-height:1.38; max-width:41ch; }
+  .hero-copy .button { margin-top:9px; }
+  .hero-media::after { background:linear-gradient(90deg,#14231e 5%,#14231ee0 28%,transparent 70%); }
+}
 /* Thrift Off — keep the code and game link together at every width. */
 .thrift :is(p, figcaption) {
   text-align: justify;
@@ -682,6 +702,8 @@ dialog p { color: var(--muted); line-height: 1.55; }
   border-radius: var(--radius);
 }
 .thrift-cash :is(label, div) { display: grid; gap: 7px; font-weight: 600; font-size: .875rem; color: #d4e4d9; }
+.thrift-cash .cash-choice { grid-column:1/-1; }
+.cash-choice select { width:100%; min-width:0; min-height:46px; border:1px solid #658575; border-radius:9px; color:var(--text); background:var(--background); padding-inline:10px; font:inherit; font-size:1rem; }
 .thrift-cash input { min-height: 46px; min-width: 0; width: 100%; padding-inline: 12px; border: 1px solid #658575; border-radius: 9px; color: var(--text); background: var(--background); font: inherit; font-size: 1rem; }
 .thrift-cash input::placeholder { color: #9db1a5; }
 .thrift-cash input[aria-invalid="true"] { border-color: #ffbf87; }

@@ -160,7 +160,7 @@ if (cashPanel) {
   const fields = [...cashPanel.querySelectorAll('input')];
   const result = cashPanel.querySelector('output');
   const format = new Intl.NumberFormat('en-US');
-  const reward = Number(cashPanel.dataset.thriftCash);
+  const choice = cashPanel.querySelector('select');
   function updateCash() {
     const values = fields.map((field) => {
       const text = field.value.trim();
@@ -169,13 +169,14 @@ if (cashPanel) {
       return valid ? Number(text.replaceAll(',', '')) : NaN;
     });
     const [before, price] = values;
-    const balance = before + reward - price;
+    const balance = before + Number(choice.value) - price;
     result.textContent = values.some(Number.isNaN) ? 'Use whole numbers from 0 to 999,999,999.'
       : balance < 0 ? `Short by ${format.format(-balance)} Cash` : `${format.format(balance)} Cash left`;
   }
   cashPanel.addEventListener('input', updateCash);
   cashPanel.querySelector('button').addEventListener('click', () => {
     for (const field of fields) field.value = '';
+    choice.value = cashPanel.dataset.thriftCash;
     updateCash();
     fields[0].focus();
   });
